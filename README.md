@@ -4,7 +4,7 @@ Website portofolio **ArzanCode** — studio web custom di **Jakarta**.
 
 Versi **1 file HTML** — tanpa Node.js, tanpa terminal, tanpa install apa pun. Cukup double-click `index.html`.
 
-> **Status:** v1.0 — belum ada klien nyata. Website menampilkan **contoh lingkup pekerjaan** dan tidak mengklaim testimoni/klien palsu.
+> **Status:** v1.0 — belum ada klien nyata. Website menampilkan **contoh lingkup pekerjaan** dan tidak mengklaim testimoni/klien palsu. Kontak utama: **WhatsApp**.
 
 ---
 
@@ -13,8 +13,9 @@ Versi **1 file HTML** — tanpa Node.js, tanpa terminal, tanpa install apa pun. 
 - Dark-first OS-inspired design — background `#0B1220`, cyan accent `#06B6D4`
 - Bilingual **ID / EN** — tombol `EN` di navbar
 - Section: Hero → Tentang → Contoh Karya → Layanan → Proses → Harga → FAQ → CTA + Form → Kontak → Footer
+- **WhatsApp-first**: kartu WA + form submit langsung buka `wa.me` dengan pesan terformat
 - FAQ accordion native (`<details>`)
-- Form kontak: validasi, honeypot anti-spam, pesan sukses/error
+- Form kontak: validasi + honeypot anti-spam
 - Responsif 360px → 1440px
 - Aksesibel: skip link, label form, focus ring, `prefers-reduced-motion`
 - SEO-ready: meta, Open Graph, schema `ProfessionalService` (area Jakarta)
@@ -32,20 +33,47 @@ Edit file → save → refresh (`Ctrl+R` / `Cmd+R`).
 
 ---
 
-## ⚠️ WAJIB GANTI SEBELUM PUBLISH
+## ⚠️ WAJIB GANTI SEBELUM PUBLISH (1 tempat saja)
 
-Cari di `index.html` (Ctrl+F / Cmd+F):
+Buka `index.html`, cari blok ini di dalam `<script>`:
 
+```js
+/* ==================== GANTI NOMOR WA DI SINI ==================== */
+const WA_NUMBER  = "6281234567890";      // format: 62 + nomor, tanpa +, spasi, atau 0 di depan
+const WA_DISPLAY = "+62 812-3456-7890";  // format tampilan (bebas)
+/* ================================================================= */
 ```
-hello@arzancode.id
-```
 
-Ganti dengan **email asli kamu** (Gmail juga boleh, misal `arzancode@gmail.com`). Ini satu-satunya yang wajib diisi.
+Ganti dengan nomor WA asli kamu:
 
-Opsional — ganti jika mau:
-- `WhatsApp tersedia setelah kontak pertama` → nomor WA asli (misal `+62 812-3456-7890`)
+- Nomor `081234567890` → tulis `6281234567890`
+- `WA_DISPLAY` bebas formatnya, misal `+62 812-3456-7890` atau `0812-3456-7890`
+
+Nomor ini dipakai di:
+- Kartu WA di section Kontak
+- Tombol submit form (buka WhatsApp dengan pesan terisi)
+- Footer kontak
+
+**Jangan lupa JSON-LD:** cari `"telephone":"+628..."` di tag `<script type="application/ld+json">` → ganti juga.
+
+Opsional — ganti jika perlu:
 - `Senin–Jumat, 09.00–17.00 WIB` → jam kerja kamu
 - `Jakarta · Remote` → lokasi persis (misal `Jakarta Selatan · Remote`)
+
+---
+
+## 🧪 Tes Cepat Setelah Ganti Nomor
+
+1. Refresh browser
+2. Klik kartu **Chat WhatsApp langsung** → harus buka `wa.me` dengan pesan "Halo ArzanCode, saya tertarik konsultasi website."
+3. Isi form:
+   - Nama: `Test`
+   - WA Anda: `08123`
+   - Kebutuhan: `Company Profile`
+   - Pesan: `Ini pesan uji coba minimal sepuluh karakter`
+4. Klik **Kirim via WhatsApp** → buka WhatsApp dengan 4 baris pesan terisi
+
+Kalau dua-duanya jalan → siap deploy.
 
 ---
 
@@ -85,6 +113,13 @@ faqs: [
 ]
 ```
 
+### Ubah jam kerja / lokasi
+
+```js
+contact_loc:"Jakarta · Remote",
+contact_hours:"Senin–Jumat, 09.00–17.00 WIB",
+```
+
 ---
 
 ## 📌 Kenapa tidak ada testimoni / angka / nama klien?
@@ -98,7 +133,7 @@ Website menjual:
 - Kejelasan proses (7 langkah dari discovery → support)
 - Value proposition (custom, mobile-first, SEO-ready, garansi revisi)
 - Contoh lingkup pekerjaan (bukan klaim hasil)
-- Konsultasi gratis sebagai pintu masuk
+- **Konsultasi gratis via WhatsApp** sebagai pintu masuk
 
 Jujur, tetap meyakinkan, tidak menipu.
 
@@ -134,58 +169,15 @@ Jujur, tetap meyakinkan, tidak menipu.
 
 ## 📱 Checklist Sebelum Publish
 
-- [ ] Ganti `hello@arzancode.id` dengan email asli
-- [ ] (Opsional) Ganti nomor WhatsApp
-- [ ] (Opsional) Ganti jam kerja & lokasi
+- [ ] Ganti `WA_NUMBER` + `WA_DISPLAY` di `<script>` (1 tempat)
+- [ ] Ganti `"telephone":"+62..."` di JSON-LD
+- [ ] Tes kartu WA → buka `wa.me`
+- [ ] Tes submit form → buka WA dengan pesan terisi
 - [ ] Cek tombol `EN` → semua teks berubah
 - [ ] Submit form kosong → error muncul
-- [ ] Submit form valid → sukses muncul
 - [ ] Buka di HP → tidak ada scroll horizontal
 - [ ] Tab keyboard → semua tombol/input bisa difokus
 - [ ] Cari kata `BUTUH`, `TO CONFIRM`, `placeholder` → harus kosong
-
----
-
-## 🔗 Menghubungkan Form ke Email
-
-Form saat ini **simulasi**. Untuk benar-benar mengirim:
-
-### Formspree (gratis, 50 kirim/bulan)
-1. Daftar di https://formspree.io
-2. Buat form → dapat endpoint `https://formspree.io/f/xxxxx`
-3. Cari blok `// Simulasi kirim` (`setTimeout`) di `index.html`
-4. Ganti dengan:
-
-```js
-fetch("https://formspree.io/f/xxxxx", {
-  method: "POST",
-  headers: { "Accept": "application/json" },
-  body: formData
-}).then(res => {
-  if (res.ok) {
-    msg.classList.add("success");
-    msg.textContent = t.form_success;
-    form.reset();
-  } else {
-    msg.classList.add("error");
-    msg.textContent = t.form_error;
-  }
-  btn.disabled = false;
-  btn.textContent = t.form_submit;
-}).catch(() => {
-  msg.classList.add("error");
-  msg.textContent = t.form_error;
-  btn.disabled = false;
-  btn.textContent = t.form_submit;
-});
-```
-
-### WhatsApp (paling cepat untuk freelancer)
-```js
-const phone = "6281234567890"; // tanpa + dan spasi
-const text = `Halo ArzanCode,%0ANama: ${name}%0AEmail: ${email}%0APesan: ${message}`;
-window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
-```
 
 ---
 
@@ -213,9 +205,9 @@ Ubah warna di `:root` (bagian atas CSS):
 | Masalah | Solusi |
 |---|---|
 | File terbuka jadi text / kode | Ekstensi salah. Harus `index.html`, bukan `.txt` |
+| Tombol WA tidak buka WhatsApp | Cek `WA_NUMBER` — harus `62...`, tanpa `+`, spasi, atau `0` di depan |
 | Font tidak muncul | Butuh internet untuk Google Fonts |
 | Tombol EN tidak bekerja | Cek console browser (F12) |
-| Form tidak mengirim | Belum dihubungkan ke Formspree/WhatsApp — lihat bagian di atas |
 | Layout rusak di HP | Cek tidak ada elemen width > 100% |
 
 ---
